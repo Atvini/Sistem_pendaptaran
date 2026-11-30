@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendaftaran Pasien</title>
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>✚</span>
+                <h2>Medicare</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="active">▦ Dashboard</a>
+                <a href="#form-pasien">＋ Pendaftaran Pasien</a>
+                <a href="#data-pasien">▤ Data Pasien</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Sistem Informasi</p>
+                <small>Manajemen Pasien</small>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di Sistem Pendaftaran Pasien</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Sistem</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- STATISTIK -->
+            <section class="statistics">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div>
+                        <p>Total Pasien</p>
+                        <h2 id="total-pasien">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">♂</div>
+                    <div>
+                        <p>Pasien Laki-laki</p>
+                        <h2 id="pasien-laki">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">♀</div>
+                    <div>
+                        <p>Pasien Perempuan</p>
+                        <h2 id="pasien-perempuan">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FORM PENDAFTARAN -->
+            <section class="content-card" id="form-pasien">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Formulir Pendaftaran Pasien</h2>
+                        <p>Masukkan data pasien dengan lengkap</p>
+                    </div>
+                </div>
+
+                <form id="form-pendaftaran">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input
+                                type="text"
+                                id="nama"
+                                placeholder="Masukkan nama lengkap"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nik">NIK</label>
+                            <input
+                                type="text"
+                                id="nik"
+                                placeholder="Masukkan 16 digit NIK"
+                                maxlength="16"
+                                inputmode="numeric"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tanggal-lahir">Tanggal Lahir</label>
+                            <input
+                                type="date"
+                                id="tanggal-lahir"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jenis-kelamin">Jenis Kelamin</label>
+                            <select id="jenis-kelamin" required>
+                                <option value="">Pilih jenis kelamin</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telepon">Nomor Telepon</label>
+                            <input
+                                type="tel"
+                                id="telepon"
+                                placeholder="Masukkan nomor telepon"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat">Alamat</label>
+                            <input
+                                type="text"
+                                id="alamat"
+                                placeholder="Masukkan alamat lengkap"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn-reset">
+                            Reset
+                        </button>
+
+                        <button type="submit" class="btn-submit">
+                            + Simpan Pasien
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- TABEL DATA PASIEN -->
+            <section class="content-card" id="data-pasien">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Data Pasien</h2>
+                        <p>Daftar pasien yang telah terdaftar</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="pencarian"
+                        placeholder="Cari nama pasien..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Pasien</th>
+                                <th>NIK</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Tanggal Lahir</th>
+                                <th>Telepon</th>
+                                <th>Alamat</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabel-pasien">
+                            <!-- Data pasien akan dibuat melalui JavaScript DOM -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>© 2026 Medicare - Sistem Pendaftaran Pasien</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Menghubungkan file JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
